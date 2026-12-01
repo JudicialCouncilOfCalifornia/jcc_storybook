@@ -1,3 +1,8 @@
+0.57.124 / 2026-12-01
+=====================
+* Merge PR from bugfix/ADA-946--correct-logo-alt-context
+  * Remove redundant branding links
+
 0.57.123 / 2026-11-24
 =====================
 * Merge PR from bugfix/ADA-945-appellate-search-focus-order
