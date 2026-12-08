@@ -317,6 +317,9 @@ button.header-search__icon .icon-wrapper {
   width: auto;
   flex-grow: 1;
   visibility: visible;
+  /* Let dropdowns (e.g. case lookup modal) extend below the header row. */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 button.header-search__icon:after {
