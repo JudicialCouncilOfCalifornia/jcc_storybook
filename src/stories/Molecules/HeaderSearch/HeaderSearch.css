@@ -322,6 +322,10 @@ button.header-search__icon .icon-wrapper {
   overflow-y: visible;
 }
 
+.header-search .case-search-field-modal {
+  right: 0;
+}
+
 button.header-search__icon:after {
   display: none;
 }
