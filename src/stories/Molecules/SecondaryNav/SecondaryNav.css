@@ -88,10 +88,9 @@
 }
 
 /* Hidden Overflowing */
-/* Display: none; breaks the JS resize observer so it will not re-appear. */
-/* Reduce the element dimensions to 0 instead. Width remains for observer. */
+/* Keep the width measurable for ResizeObserver while removing hidden links from keyboard navigation. */
 .secondary-nav--overflowing-hidden .reel.overflowing {
-  /* --gap: 0; */
+  visibility: hidden;
   height: 0;
   padding: 0;
   margin: 0;
