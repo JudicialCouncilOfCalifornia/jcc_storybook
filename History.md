@@ -1,9 +1,16 @@
+0.57.126 / 2026-12-22
+=====================
+* Merge PR from bugfix/ADA-884-hidden-header-links-keyboard-focus
+  * Prevent hidden secondary navigation links from receiving keyboard focus
+* Merge PR from bugfix/ADA-946--logo-link-aria-label
+  * Correct default focus outline color
+
 0.57.125 / 2026-12-09
 =====================
 * Merge PR from feature/ADA-1136-search-toolkit-overflow
   * Appellate: Case lookup spotlight search visibility blocked
   
-  0.57.124 / 2026-12-01
+0.57.124 / 2026-12-01
 =====================
 * Merge PR from bugfix/ADA-946--correct-logo-alt-context
   * Remove redundant branding links
