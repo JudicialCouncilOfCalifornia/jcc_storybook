@@ -2,7 +2,6 @@ import readme from "./readme.md";
 import data from "./HeaderSearch.data";
 import HeaderSearch from "./HeaderSearch.twig";
 import "./HeaderSearch.css";
-import "./HeaderSearch.js";
 
 export default {
   title: "Molecules/HeaderSearch",

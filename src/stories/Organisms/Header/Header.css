@@ -27,8 +27,8 @@
   align-items: center;
 }
 
-.header .header__upper .header-search .header-search__form {
-  max-width: 40ch;
+.header .header__upper .header-search {
+  width: 12rem;
 }
 
 .header .header-search .header-search__form input,
@@ -50,13 +50,17 @@
 
 .header .header__secondary-nav {
   gap: 0;
-  height: 100%;
   display: flex;
   justify-content: flex-end;
   /* margin-inline-end: var(--s0); */
 }
 
-.header .header__secondary.cluster.wrapping {
+/* A wrapped search row needs its full height above the primary navigation. */
+.header .header__secondary:not(:has(.header-search)) .header__secondary-nav {
+  height: 100%;
+}
+
+.header .header__secondary.cluster.wrapping:not(:has(.header-search)) {
   height: 0;
   min-height: 0;
   max-height: 0;

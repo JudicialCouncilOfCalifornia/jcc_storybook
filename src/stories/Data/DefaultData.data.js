@@ -45,10 +45,10 @@ export let hat_secondary_nav_links_data = [
 export let shoe_secondary_nav_links_data = hat_secondary_nav_links_data;
 
 // Default data for HeaderSearch form component
-let form = `
+const searchForm = (id) => `
 <form action='/search' class='header-search__form' role='search'>
-  <label class='sr-only' for='header-search'>Search</label>
-  <input id='header-search' type='search' name='search' placeholder='Search' />
+  <label class='sr-only' for='${id}'>Search</label>
+  <input id='${id}' type='search' name='search' placeholder='Search' />
   <button class='header-search__icon' type='submit'>
   <div class="icon-wrapper icon-wrapper--fa-search">
 	<svg class="icon" aria-labelledby=""><use xlink:href="icons.svg#fa-search"></use></svg><span class='sr-only'>Search</span>
@@ -56,8 +56,8 @@ let form = `
   </button>
 </form>
 `;
-export let header_search_form_data = form;
-export let mobile_search_form_data = form;
+export let header_search_form_data = searchForm("header-search");
+export let mobile_search_form_data = searchForm("header-search-mobile");
 
 // Default data for SecondaryNav sublinks list in Header.
 export let default_secondary_links_data = [
