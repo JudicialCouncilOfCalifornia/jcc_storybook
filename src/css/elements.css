@@ -54,12 +54,10 @@ a:visited {
   color: var(--color-link-visited);
 }
 
-a:focus,
-a:focus-visible {
-  outline: var(--border-color, var(--color-accent-warm-light-x)) auto var(--s-6);
-}
-
 /* Shared focus treatment for branding, navigation, and alert links. */
+/* The where selector might not be necessary but needs confirmation. */
+a:focus,
+a:focus-visible,
 :where(.site-branding, .global-branding, .secondary-nav, .primary-nav, .mobile-nav, .alert) a:focus {
   outline: 2px solid var(--focus-outline-color);
   outline-offset: 3px;
