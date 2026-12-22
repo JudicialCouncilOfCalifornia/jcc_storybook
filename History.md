@@ -1,3 +1,8 @@
+0.57.127 / 2026-12-22
+=====================
+* Merge PR from feature/ADA-1136-search-toolkit-overflow-bis
+  * Adjustment for case lookup spotlight
+
 0.57.126 / 2026-12-22
 =====================
 * Merge PR from bugfix/ADA-884-hidden-header-links-keyboard-focus
