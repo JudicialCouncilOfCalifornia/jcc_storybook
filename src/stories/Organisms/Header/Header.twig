@@ -16,7 +16,7 @@
       <div class="cluster">
         {% include "@atoms/SiteBranding/SiteBranding.twig" with site_branding_data %}
         {% if secondary_nav_data is not empty or translate or header_search_data %}
-          <div class="header__secondary cluster detect-wrap detect-wrap--observed">
+          <div class="header__secondary cluster{% if not header_search_data.form %} detect-wrap detect-wrap--observed{% endif %}">
             {% if translate %}
               <div class="header__secondary__translate">
               {% for feature in translate %}
@@ -30,7 +30,7 @@
               </div>
             {% endif %}
             {% if header_search_data %}
-              {% include "@molecules/HeaderSearch/HeaderSearch.twig" with header_search_data %}
+              {% include "@molecules/HeaderSearch/HeaderSearch.twig" with header_search_data|merge({variant: 'no-toggle', bg_transparent: true}) %}
             {% endif %}
           </div>
         {% endif %}
