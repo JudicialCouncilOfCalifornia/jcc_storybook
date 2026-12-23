@@ -80,37 +80,20 @@ a.mobile-nav__primary-nav__button .icon-wrapper {
   pointer-events: none;
 }
 
-ul.mobile-nav__primary-nav__list,
-ul.mobile-nav__primary-nav__list * {
-  /* display: none; */
-  /* visibility: hidden; */
-  opacity: 0;
-  height: 0;
+ul.mobile-nav__primary-nav__list {
+  list-style: none;
   padding: 0;
-  max-height: 0;
-  min-height: 0;
 }
 
-li.mobile-nav__primary-nav__group ul.mobile-nav__primary-nav__list:focus-within,
-li.mobile-nav__primary-nav__group .mobile-nav__button.open + ul.mobile-nav__primary-nav__list,
-li.mobile-nav__primary-nav__group ul.mobile-nav__primary-nav__list:focus-within *,
-li.mobile-nav__primary-nav__group .mobile-nav__button.open + ul.mobile-nav__primary-nav__list * {
-  /* display: block; */
-  /* visibility: visible; */
-  opacity: 1;
-  height: auto;
-  max-height: unset;
-  min-height: unset;
-  list-style: none;
-  /* padding-inline: var(--s1); */
-  /* padding-block: 0; */
+.mobile-nav__button[aria-expanded="false"] + .mobile-nav__primary-nav__list {
+  display: none;
 }
 
 ul.mobile-nav__primary-nav__group-list li + li .mobile-nav__button {
   border-block-start: 1px dashed var(--color-base-dark-x);
 }
 
-ul.mobile-nav__primary-nav__group-list li button.mobile-nav__primary-nav__button.open {
+ul.mobile-nav__primary-nav__group-list li button.mobile-nav__primary-nav__button[aria-expanded="true"] {
   border-block-end: 1px dashed var(--color-base-dark-x);
 }
 
