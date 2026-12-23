@@ -26,8 +26,20 @@
   margin-inline: auto;
 }
 
+button.nav-trigger {
+  border: 0;
+  margin: 0;
+  background: transparent;
+}
+
+button.nav-trigger:focus-visible {
+  outline: 2px solid var(--focus-outline-color);
+  outline-offset: 2px;
+}
+
 .nav-trigger::before,
 .nav-trigger::after,
+.nav-trigger__bar,
 .nav-trigger input {
   content: "";
   width: var(--bar-width);
@@ -56,18 +68,21 @@
   outline-offset: 0;
 }
 
+.nav-trigger[aria-expanded="true"]::before,
 .nav-trigger:has(input:checked)::before {
   rotate: 45deg;
   width: var(--x-width);
   translate: 0 calc(var(--bar-height) / -2);
 }
 
+.nav-trigger[aria-expanded="true"]::after,
 .nav-trigger:has(input:checked)::after {
   rotate: -45deg;
   width: var(--x-width);
   translate: 0 calc(var(--bar-height) / 2);
 }
 
+.nav-trigger[aria-expanded="true"] .nav-trigger__bar,
 .nav-trigger input:checked {
   opacity: 0;
   width: 0;
@@ -94,7 +109,8 @@
   left: calc(var(--navtrigger-width) + 1.5rem);
 }
 
-/* Hide the content by default if not checked. */
+/* Hide the controlled content when collapsed. */
+.nav-trigger[aria-expanded="false"] + nav,
 .nav-trigger:has(input:not(:checked)) + div,
 .nav-trigger:has(input:not(:checked)) + nav,
 .nav-trigger:has(input:not(:checked)) + ul {

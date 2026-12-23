@@ -12,14 +12,23 @@
 ] %}
 
 {% if display_demo %}<div class="nav-trigger__with-demo">{% endif %}
-  <label class="{{ classes|join(' ')}}" aria-label="{{ label }}">
-    {% if show_label and label %}
-    <div class="nav-trigger__label" id="{{ nav_id }}--mobile">
-      <span>{{ label }}</span>
-    </div>
-    {% endif %}
-    <input type="checkbox" />
-  </label>
+  {% if mobile_menu_id %}
+    <button type="button" class="{{ classes|join(' ') }}" aria-label="{{ label|default('Menu') }}" aria-controls="{{ mobile_menu_id }}" aria-expanded="false">
+      {% if show_label and label %}
+        <span class="nav-trigger__label">{{ label }}</span>
+      {% endif %}
+      <span class="nav-trigger__bar" aria-hidden="true"></span>
+    </button>
+  {% else %}
+    <label class="{{ classes|join(' ')}}" aria-label="{{ label }}">
+      {% if show_label and label %}
+      <div class="nav-trigger__label" id="{{ nav_id }}--mobile">
+        <span>{{ label }}</span>
+      </div>
+      {% endif %}
+      <input type="checkbox" />
+    </label>
+  {% endif %}
 
   {% if display_demo %}
     <div class="nav-trigger__demo-content">
