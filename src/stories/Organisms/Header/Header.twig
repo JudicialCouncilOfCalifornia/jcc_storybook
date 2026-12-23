@@ -48,6 +48,7 @@
 
   {% if mobile_nav_data is not empty %}
   <div class="header__mobile">
+    {% set mobile_menu_id = 'mobile-nav-' ~ random() %}
     {% include "@atoms/NavTrigger/NavTrigger.twig" with nav_trigger_data %}
     {% include "@organisms/MobileNav/MobileNav.twig" with mobile_nav_data %}
   </div>

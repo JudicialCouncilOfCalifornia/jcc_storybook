@@ -9,7 +9,7 @@
   variant_class,
 ] %}
 
-<nav class="{{ classes|join(' ') }}" aria-label="{{ label|default('Site menu') }}">
+<nav{% if mobile_menu_id %} id="{{ mobile_menu_id }}"{% endif %} class="{{ classes|join(' ') }}" aria-label="{{ label|default('Site menu') }}">
 
   {% if search_form %}
     {% include "@molecules/HeaderSearch/HeaderSearch.twig" with search_form %}
