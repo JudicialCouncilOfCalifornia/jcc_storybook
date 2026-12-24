@@ -1,3 +1,8 @@
+0.57.128 / 2026-12-23
+=====================
+* Merge PR from feature/ADA-876-ADA-863-header-search-v2
+  * Keep header search visible across all screen sizes and stack featured links above search
+
 0.57.127 / 2026-12-22
 =====================
 * Merge PR from feature/ADA-1136-search-toolkit-overflow-bis
