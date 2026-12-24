@@ -27,10 +27,6 @@
   align-items: center;
 }
 
-.header .header__upper .header-search .header-search__form {
-  max-width: 40ch;
-}
-
 .header .header-search .header-search__form input,
 .header .header-search .header-search__form button {
   align-self: center;
@@ -38,6 +34,32 @@
 
 .header .header-search .header-search__form input {
   --corner-radius: 5rem;
+}
+
+.header .header__upper .header-search {
+  flex-basis: 100%;
+}
+
+.header .header__upper .header-search__form {
+  position: relative;
+  inset: auto;
+  max-width: 24rem;
+  transition: none;
+}
+
+.header .header__upper .header-search__form > input[name="search"] {
+  min-width: 0;
+  height: max(44px, 2.5rem);
+  margin: 0;
+  padding-inline: var(--s0) 2.75rem;
+  background: var(--color-base-light-xx);
+}
+
+.header .header__upper .header-search__form .header-search__icon {
+  position: absolute;
+  inset-inline-end: 6px;
+  width: max(32px, 1.75rem);
+  height: max(32px, 1.75rem);
 }
 
 .header .header__secondary {
@@ -60,6 +82,34 @@
   height: 0;
   min-height: 0;
   max-height: 0;
+}
+
+.header .header__secondary:has(.header-search) {
+  flex: 1 1 24rem;
+  min-width: 0;
+  align-content: center;
+}
+
+.header .header__secondary:has(.header-search) .header__secondary-nav {
+  height: auto;
+  min-width: 0;
+}
+
+.header .header__secondary:has(.header-search) .secondary-nav {
+  min-width: 0;
+}
+
+.header .header__secondary:has(.header-search) .secondary-nav__list.reel {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  height: auto;
+  row-gap: var(--s-3);
+}
+
+.header .header__secondary:has(.header-search) .secondary-nav__list > li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .header__secondary-nav.cluster {
@@ -192,30 +242,42 @@
   display: none;
 }
 
-/* Hide the header upper if the header lower triggers */
+/* Use the menu's search form whenever the desktop navigation collapses. */
 .header:has(.header__lower .primary-nav .reel.overflowing) .header__upper .header__secondary {
   display: none;
 }
 
-/* Hide mobile menu section by default */
+.header:has(.header__lower .primary-nav .reel.overflowing) .site-branding {
+  max-width: calc(100% - 3.5rem);
+}
+
+/* Short menus can fit even when branding and search need separate rows. */
+@media (max-width: 56rem) {
+  .header:has(.header__mobile .header-search) .header__secondary,
+  .header:has(.header__mobile .header-search) .header__lower {
+    display: none;
+  }
+
+  .header:has(.header__mobile .header-search) .site-branding {
+    max-width: calc(100% - 3.5rem);
+  }
+
+  .header .header__mobile:has(.header-search) {
+    display: block;
+  }
+}
+
 .header__mobile {
-  height: 0;
-  padding: 0;
-  max-height: 0;
-  min-height: 0;
-  visibility: hidden;
   display: none;
 }
 
-/* Show the mobile menu section if header lower or header upper triggers */
 .header .header__upper:has( > .container > .cluster.wrapping) ~ .header__mobile,
 .header:has(.header__lower .primary-nav .reel.overflowing) .header__mobile {
-  height: unset;
-  max-height: unset;
-  min-height: unset;
-  padding: unset;
-  visibility: visible;
   display: block;
+}
+
+.header:has(.header__upper .header-search) .nav-trigger:has(input:focus-visible) {
+  outline: 2px solid var(--focus-outline-color);
 }
 
 /* Position the hamburger menu trigger into the right place in the header */
